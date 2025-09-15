@@ -31,7 +31,7 @@ type Props = {
 };
 
 // Exported for tests
-export const CTA_MESSAGE = <h2 className="ub-m0">Compare traces by selecting result items</h2>;
+export const CTA_MESSAGE = <h2 className="ub-m0">通过选择结果项来比较跟踪</h2>;
 
 export default class DiffSelection extends React.PureComponent<Props> {
   render() {

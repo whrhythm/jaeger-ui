@@ -74,17 +74,17 @@ const Option = Select.Option;
 function SelectSortImpl() {
   return (
     <label>
-      Sort:{' '}
+      排序:{' '}
       <Field
         name="sortBy"
         component={reduxFormFieldAdapter({ AntInputComponent: SearchableSelect })}
         props={{}}
       >
-        <Option value={orderBy.MOST_RECENT}>Most Recent</Option>
-        <Option value={orderBy.LONGEST_FIRST}>Longest First</Option>
-        <Option value={orderBy.SHORTEST_FIRST}>Shortest First</Option>
-        <Option value={orderBy.MOST_SPANS}>Most Spans</Option>
-        <Option value={orderBy.LEAST_SPANS}>Least Spans</Option>
+        <Option value={orderBy.MOST_RECENT}>最新的</Option>
+        <Option value={orderBy.LONGEST_FIRST}>最长的</Option>
+        <Option value={orderBy.SHORTEST_FIRST}>最短的</Option>
+        <Option value={orderBy.MOST_SPANS}>最多跨度</Option>
+        <Option value={orderBy.LEAST_SPANS}>最少跨度</Option>
       </Field>
     </label>
   );

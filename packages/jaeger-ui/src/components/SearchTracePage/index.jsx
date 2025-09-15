@@ -100,13 +100,13 @@ export class SearchTracePageImpl extends Component {
     const showLogo = isHomepage && !hasTraceResults && !loadingTraces && !errors;
     const tabItems = [];
     if (!loadingServices && services) {
-      tabItems.push({ label: 'Search', key: 'searchForm', children: <SearchForm services={services} /> });
+      tabItems.push({ label: '搜索', key: 'searchForm', children: <SearchForm services={services} /> });
     } else {
-      tabItems.push({ label: 'Search', key: 'searchForm', children: <LoadingIndicator /> });
+      tabItems.push({ label: '搜索', key: 'searchForm', children: <LoadingIndicator /> });
     }
     if (!disableFileUploadControl) {
       tabItems.push({
-        label: 'Upload',
+        label: '上传',
         key: 'fileLoader',
         children: <FileLoader loadJsonTraces={loadJsonTraces} />,
       });

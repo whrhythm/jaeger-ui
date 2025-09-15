@@ -40,12 +40,12 @@ const NAV_LINKS = [
   {
     to: searchUrl.getUrl(),
     matches: searchUrl.matches,
-    text: 'Search',
+    text: '搜索',
   },
   {
     to: (props: Props) => diffUrl.getUrl(props.traceDiff),
     matches: diffUrl.matches,
-    text: 'Compare',
+    text: '对照',
   },
 ];
 
@@ -53,7 +53,7 @@ if (getConfigValue('dependencies.menuEnabled')) {
   NAV_LINKS.push({
     to: dependencyGraph.getUrl(),
     matches: dependencyGraph.matches,
-    text: 'System Architecture',
+    text: '系统架构',
   });
 }
 
@@ -61,7 +61,7 @@ if (getConfigValue('deepDependencies.menuEnabled')) {
   NAV_LINKS.push({
     to: deepDependencies.getUrl(),
     matches: deepDependencies.matches,
-    text: 'Service Dependencies',
+    text: '服务依赖',
   });
 }
 
@@ -77,7 +77,7 @@ if (getConfigValue('monitor.menuEnabled')) {
   NAV_LINKS.push({
     to: monitorATMUrl.getUrl(),
     matches: monitorATMUrl.matches,
-    text: 'Monitor',
+    text: '监视器',
   });
 }
 
@@ -111,7 +111,7 @@ const itemsGlobalLeft: MenuProps['items'] = [
   {
     label: (
       <Link to={prefixUrl('/')} style={{ fontSize: '14px', fontWeight: 500 }}>
-        JAEGER UI
+        链路追踪看板
       </Link>
     ),
     key: 'JAEGER UI',
@@ -128,12 +128,12 @@ export function TopNavImpl(props: Props) {
       label: <TraceIDSearchInput />,
       key: 'TraceIDSearchInput',
     },
-    ...menuItems.map(m => {
-      if (isItem(m)) {
-        return { label: getItem(m).label, key: getItem(m).key };
-      }
-      return { label: <CustomNavDropdown key={m.label} {...m} />, key: m.label };
-    }),
+    // ...menuItems.map(m => {
+    //   if (isItem(m)) {
+    //     return { label: getItem(m).label, key: getItem(m).key };
+    //   }
+    //   return { label: <CustomNavDropdown key={m.label} {...m} />, key: m.label };
+    // }),
   ];
 
   return (

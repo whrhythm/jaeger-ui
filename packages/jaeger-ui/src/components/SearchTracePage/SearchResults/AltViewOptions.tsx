@@ -34,7 +34,7 @@ export default function AltViewOptions(props: Props) {
   const { onDdgViewClicked, traceResultsView } = props;
   const toggleBtn = (
     <Button className="ub-ml2" htmlType="button" onClick={onDdgViewClicked}>
-      {traceResultsView ? 'Deep Dependency Graph' : 'Trace Results'}
+      {traceResultsView ? '深度依赖图' : '跟踪结果'}
     </Button>
   );
   if (traceResultsView || !getConfigValue('deepDependencies.menuEnabled')) return toggleBtn;

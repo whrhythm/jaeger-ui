@@ -279,7 +279,7 @@ export class SearchFormImpl extends React.PureComponent {
         <FormItem
           label={
             <span>
-              Service <span className="SearchForm--labelCount">({services.length})</span>
+              服务 <span className="SearchForm--labelCount">({services.length})</span>
             </span>
           }
         >
@@ -301,7 +301,7 @@ export class SearchFormImpl extends React.PureComponent {
         <FormItem
           label={
             <span>
-              Operation <span className="SearchForm--labelCount">({opsForSvc ? opsForSvc.length : 0})</span>
+              操作 <span className="SearchForm--labelCount">({opsForSvc ? opsForSvc.length : 0})</span>
             </span>
           }
         >
@@ -324,7 +324,7 @@ export class SearchFormImpl extends React.PureComponent {
         <FormItem
           label={
             <div>
-              Tags{' '}
+              标签{' '}
               <Popover
                 placement="topLeft"
                 trigger="click"
@@ -490,7 +490,7 @@ export class SearchFormImpl extends React.PureComponent {
 
         <Row gutter={16}>
           <Col className="gutter-row" span={12}>
-            <FormItem label="Max Duration">
+            <FormItem label="最大持续时间">
               <Field
                 name="maxDuration"
                 component={ValidatedAdaptedInput}
@@ -502,7 +502,7 @@ export class SearchFormImpl extends React.PureComponent {
           </Col>
 
           <Col className="gutter-row" span={12}>
-            <FormItem label="Min Duration">
+            <FormItem label="最小持续时间">
               <Field
                 name="minDuration"
                 component={ValidatedAdaptedInput}
@@ -514,7 +514,7 @@ export class SearchFormImpl extends React.PureComponent {
           </Col>
         </Row>
 
-        <FormItem label="Limit Results">
+        <FormItem label="结果数量">
           <Field
             name="resultsLimit"
             type="number"
@@ -530,7 +530,7 @@ export class SearchFormImpl extends React.PureComponent {
           disabled={disabled || noSelectedService || invalid}
           data-test={markers.SUBMIT_BTN}
         >
-          Find Traces
+          链路追踪
         </Button>
       </Form>
     );
