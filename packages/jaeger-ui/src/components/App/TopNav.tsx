@@ -137,31 +137,32 @@ export function TopNavImpl(props: Props) {
   ];
 
   return (
-    <div>
-      <Menu
-        theme="dark"
-        mode="horizontal"
-        selectable={false}
-        className="ub-right Menu--item"
-        disabledOverflow
-        selectedKeys={[pathname]}
-        items={itemsGlobalRight}
-      />
-      <Menu
-        theme="dark"
-        items={itemsGlobalLeft?.concat(
-          NAV_LINKS.map(({ matches, to, text }) => {
-            const url = typeof to === 'string' ? to : to(props);
-            const key = matches(pathname) ? pathname : url;
-            return { key, label: <Link to={url}>{text}</Link> };
-          })
-        )}
-        className="Menu--item"
-        mode="horizontal"
-        selectable={false}
-        selectedKeys={[pathname]}
-      />
-    </div>
+    <></>
+    // <div>
+    //   <Menu
+    //     theme="dark"
+    //     mode="horizontal"
+    //     selectable={false}
+    //     className="ub-right Menu--item"
+    //     disabledOverflow
+    //     selectedKeys={[pathname]}
+    //     items={itemsGlobalRight}
+    //   />
+    //   <Menu
+    //     theme="dark"
+    //     items={itemsGlobalLeft?.concat(
+    //       NAV_LINKS.map(({ matches, to, text }) => {
+    //         const url = typeof to === 'string' ? to : to(props);
+    //         const key = matches(pathname) ? pathname : url;
+    //         return { key, label: <Link to={url}>{text}</Link> };
+    //       })
+    //     )}
+    //     className="Menu--item"
+    //     mode="horizontal"
+    //     selectable={false}
+    //     selectedKeys={[pathname]}
+    //   />
+    // </div>
   );
 }
 
