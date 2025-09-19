@@ -79,6 +79,7 @@ function SelectSortImpl() {
         name="sortBy"
         component={reduxFormFieldAdapter({ AntInputComponent: SearchableSelect })}
         props={{}}
+        style={{ width: '100px' }}
       >
         <Option value={orderBy.MOST_RECENT}>最新的</Option>
         <Option value={orderBy.LONGEST_FIRST}>最长的</Option>

@@ -180,8 +180,8 @@ export function validateDurationFields(value) {
   return /\d[\d\\.]*(us|ms|s|m|h)$/.test(value)
     ? undefined
     : {
-        content: `Please enter a number followed by a duration unit, ${placeholderDurationFields}`,
-        title: 'Please match the requested format.',
+        content: `请输入一个数字，后面跟着一个持续时间单位， ${placeholderDurationFields}`,
+        title: '请匹配请求的格式。',
       };
 }
 

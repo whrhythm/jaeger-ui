@@ -40,23 +40,23 @@ type Props = {
 const MENU_ITEMS = [
   {
     viewType: ETraceViewType.TraceTimelineViewer,
-    label: 'Trace Timeline',
+    label: '跟踪时间表',
   },
   {
     viewType: ETraceViewType.TraceGraph,
-    label: 'Trace Graph',
+    label: '跟踪图',
   },
   {
     viewType: ETraceViewType.TraceStatistics,
-    label: 'Trace Statistics',
+    label: '跟踪统计',
   },
   {
     viewType: ETraceViewType.TraceSpansView,
-    label: 'Trace Spans Table',
+    label: '跟踪时间跨度表',
   },
   {
     viewType: ETraceViewType.TraceFlamegraph,
-    label: 'Trace Flamegraph',
+    label: '跟踪柱状图',
   },
 ];
 
@@ -97,7 +97,7 @@ export default function AltViewOptions(props: Props) {
             target={getTargetBlankOrTop()}
             onClick={trackJsonView}
           >
-            Trace JSON
+            跟踪 JSON
           </Link>
         ),
       },
@@ -110,7 +110,7 @@ export default function AltViewOptions(props: Props) {
             target={getTargetBlankOrTop()}
             onClick={trackRawJsonView}
           >
-            Trace JSON (unadjusted)
+            跟踪 JSON (unadjusted)
           </Link>
         ),
       }
