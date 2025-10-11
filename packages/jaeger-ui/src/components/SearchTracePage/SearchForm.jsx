@@ -14,7 +14,7 @@
 // limitations under the License.
 
 import * as React from 'react';
-import { Input, Button, Popover, Select, Row, Col, Form } from 'antd';
+import { Input, Button, Popover, Select, Row, Col, Form, message } from 'antd';
 import _get from 'lodash/get';
 import logfmtParser from 'logfmt/lib/logfmt_parser';
 import { stringify as logfmtStringify } from 'logfmt/lib/stringify';
@@ -223,6 +223,39 @@ export function submitForm(fields, searchTraces) {
     maxDuration,
     lookback,
   } = fields;
+
+  function parseDurationToMs(str) {
+    const m = String(str).trim().match(/^(\d+(?:\.\d+)?)\s*(ms|s|m|h|us)$/i);
+    if (!m) throw new Error(`Invalid duration: ${str}`);
+    const v = Number(m[1]);
+    const u = m[2].toLowerCase();
+    switch (u) {
+      case 'ms': return v;
+      case 's':  return v * 1000;
+      case 'm':  return v * 60 * 1000;
+      case 'h':  return v * 60 * 60 * 1000;
+      case 'us': return v / 1000; // 微秒转毫秒
+      default: throw new Error(`Unknown unit: ${u}`);
+    }
+  }
+
+  function ensureGreater(maxDuration, minDuration) {
+    const maxMs = parseDurationToMs(maxDuration);
+    const minMs = parseDurationToMs(minDuration);
+    if (!(maxMs >= minMs)) {
+      return false;
+    }
+    return true;
+  }
+
+  if (!ensureGreater(maxDuration, minDuration)) {
+    message.open({
+      content: '最大持续时间必须大于等于最小持续时间',
+      type: 'error'
+    });
+    return false;
+  }
+
   // Note: traceID is ignored when the form is submitted
   store.set('lastSearch', { service, operation });
 
@@ -527,7 +560,6 @@ export class SearchFormImpl extends React.PureComponent {
         <Button
           htmlType="submit"
           className="SearchForm--submit"
-          disabled={disabled || noSelectedService || invalid}
           data-test={markers.SUBMIT_BTN}
         >
           链路追踪
